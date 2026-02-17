@@ -48,12 +48,13 @@ async function signRequest(
       .join(""),
   ].join("\n");
 
-  async function hmac(key: ArrayBuffer, data: string) {
+  async function hmac(key: ArrayBuffer, data: string): Promise<ArrayBuffer> {
     const cryptoKey = await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    return crypto.subtle.sign("HMAC", cryptoKey, encoder.encode(data));
+    return await crypto.subtle.sign("HMAC", cryptoKey, encoder.encode(data));
   }
 
-  let signingKey = await hmac(encoder.encode("AWS4" + AWS_SECRET_KEY), dateOnly);
+  const initialKey = encoder.encode("AWS4" + AWS_SECRET_KEY);
+  let signingKey = await hmac(initialKey.buffer as ArrayBuffer, dateOnly);
   signingKey = await hmac(signingKey, AWS_REGION);
   signingKey = await hmac(signingKey, "s3");
   signingKey = await hmac(signingKey, "aws4_request");
@@ -74,14 +75,17 @@ async function signRequest(
 export async function uploadToS3(file: Buffer | ArrayBuffer, key: string, contentType: string): Promise<string> {
   const path = `/${key}`;
   const url = `https://${AWS_BUCKET}.s3.${AWS_REGION}.amazonaws.com${path}`;
-  const body = file instanceof Buffer ? file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) : file;
+  const bytes = file instanceof Buffer
+    ? new Uint8Array(file.buffer, file.byteOffset, file.byteLength)
+    : new Uint8Array(file);
+  const body = bytes.buffer as ArrayBuffer;
 
-  const headers = await signRequest("PUT", path, { "Content-Type": contentType }, body as ArrayBuffer);
+  const headers = await signRequest("PUT", path, { "Content-Type": contentType }, body);
 
   const response = await fetch(url, {
     method: "PUT",
     headers,
-    body,
+    body: new Uint8Array(body),
   });
 
   if (!response.ok) {

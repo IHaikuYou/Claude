@@ -1,6 +1,5 @@
 "use client";
 
-import { create } from "zustand";
 import type { Print } from "@/lib/types";
 
 // Simple cart state using module-level state (no external store library needed)
