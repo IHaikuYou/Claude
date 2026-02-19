@@ -26,7 +26,9 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-black text-white font-sans antialiased">
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main id="main-content" className="min-h-screen" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

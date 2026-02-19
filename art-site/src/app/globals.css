@@ -20,6 +20,24 @@
     background-color: rgba(192, 192, 192, 0.3);
     color: #FFFFFF;
   }
+
+  /* ===== Global focus-visible styles (WCAG 2.4.7 / 2.4.11) ===== */
+  /* Only show focus ring for keyboard navigation, not mouse clicks */
+  :focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Remove default focus outline — replaced by focus-visible above */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* main element: skip link target — suppress visible focus ring */
+  #main-content:focus {
+    outline: none;
+  }
 }
 
 /* ===== Custom Scrollbar ===== */
@@ -102,6 +120,24 @@
   }
 }
 
+/* ===== Reduced Motion (WCAG 2.3.3) ===== */
+/* Respect system-level preference; disable non-essential animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 /* ===== Branch hover glow ===== */
 .branch-glow:hover {
   box-shadow: 0 0 30px rgba(192, 192, 192, 0.3), inset 0 0 20px rgba(192, 192, 192, 0.1);
@@ -120,6 +156,26 @@
 }
 
 /* ===== Form focus states ===== */
-input:focus, textarea:focus, select:focus {
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  @apply outline-none ring-2 ring-white ring-offset-2 ring-offset-black;
+}
+
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+select:focus:not(:focus-visible) {
   @apply outline-none ring-1 ring-brand-silver;
+}
+
+/* ===== High Contrast Mode support ===== */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid ButtonText;
+  }
+
+  .branch-glow:hover {
+    box-shadow: none;
+    outline: 2px solid ButtonText;
+  }
 }

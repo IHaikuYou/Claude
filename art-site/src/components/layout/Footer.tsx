@@ -13,12 +13,18 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-t border-gray-800 bg-black/50 py-12">
+    <footer
+      className="border-t border-gray-800 bg-black/50 py-12"
+      aria-label="Site footer"
+    >
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <p className="text-sm tracking-widest mb-4 text-brand-silver">
+            <p
+              className="text-sm tracking-widest mb-4 text-brand-silver"
+              aria-hidden="true"
+            >
               LACEY GREGG-MEHOJAH
             </p>
             <p className="text-gray-400 text-sm font-light">
@@ -28,53 +34,84 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <div>
-            <p className="text-sm tracking-widest mb-4 text-brand-silver">
+          <nav aria-label="Footer navigation">
+            <p
+              className="text-sm tracking-widest mb-4 text-brand-silver"
+              id="footer-explore-heading"
+            >
               EXPLORE
             </p>
-            <ul className="space-y-2 text-sm text-gray-400">
+            <ul className="space-y-2 text-sm text-gray-400" aria-labelledby="footer-explore-heading">
               <li>
-                <Link href="/practice" className="hover:text-white transition">
+                <Link
+                  href="/practice"
+                  className="hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                >
                   My Practice
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white transition">
+                <Link
+                  href="/blog"
+                  className="hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                >
                   Blog
                 </Link>
               </li>
               <li>
-                <Link href="/classes" className="hover:text-white transition">
+                <Link
+                  href="/classes"
+                  className="hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                >
                   Classes
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="hover:text-white transition">
+                <Link
+                  href="/shop"
+                  className="hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                >
                   Shop
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition">
+                <Link
+                  href="/about"
+                  className="hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                >
                   About
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/accessibility"
+                  className="hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                >
+                  Accessibility
+                </Link>
+              </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Social */}
           <div>
-            <p className="text-sm tracking-widest mb-4 text-brand-silver">
+            <p
+              className="text-sm tracking-widest mb-4 text-brand-silver"
+              id="footer-connect-heading"
+            >
               CONNECT
             </p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-sm" aria-labelledby="footer-connect-heading">
               <li>
                 <a
                   href="https://instagram.com/laceygreggmehojah"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                  className="text-gray-400 hover:text-white transition flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                  aria-label="Instagram — opens in a new tab"
                 >
-                  Instagram <ExternalLink size={14} />
+                  Instagram
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -82,9 +119,11 @@ export default function Footer() {
                   href="https://linkedin.com/in/laceygreggmehojah"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                  className="text-gray-400 hover:text-white transition flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                  aria-label="LinkedIn — opens in a new tab"
                 >
-                  LinkedIn <ExternalLink size={14} />
+                  LinkedIn
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -92,9 +131,11 @@ export default function Footer() {
                   href="https://linktr.ee/laceygreggmehojah"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition flex items-center gap-2"
+                  className="text-gray-400 hover:text-white transition flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+                  aria-label="Linktree — opens in a new tab"
                 >
-                  Linktree <ExternalLink size={14} />
+                  Linktree
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </li>
             </ul>
